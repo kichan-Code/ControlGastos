@@ -1,8 +1,8 @@
-const DEFAULT_WEBHOOK = 'https://script.google.com/macros/s/AKfycbxxGxEDqL4KBHxK_1z-FOrLUXN7tlM_mHae5sgeWMZ-ZuH73tY8TBAgDWHc5vKGkOFACw/exec';
+const DEFAULT_WEBHOOK = 'https://script.google.com/macros/s/AKfycbySz4t7IypTjYYlg0R1mP3vuQBEz5QnrTANpUTx2rYm1AGHcdptHMTpvP7A-ZRJaHKB/exec';
 const STORAGE_URL_KEY = 'gastos_webhook_url';
 const STORAGE_QUEUE_KEY = 'gastos_offline_queue';
 
-let selectedTopic = 'Comida';
+let selectedTopic = 'Vivienda';
 
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('./sw.js').catch(console.error);
@@ -62,9 +62,8 @@ form.addEventListener('submit', async (e) => {
   } else if (resultado.offline) {
     encolarOffline(payload);
     montoInput.value = '';
-    mostrarEstado('Sin internet: guardado en cola local', '#f59e0b');
+    mostrarEstado('Sin internet: guardado en fila local', '#f59e0b');
   } else {
-    // Hay internet, pero el servidor o la URL devolvió un error
     mostrarEstado(`Error: ${resultado.error}`, '#ef4444');
   }
 
@@ -90,27 +89,15 @@ async function enviarAlServidor(payload) {
     });
 
     const texto = await res.text();
-
-    // Si Google devuelve HTML, suele ser pantalla de login por permisos mal puestos
     if (texto.trim().startsWith('<')) {
-      return {
-        ok: false,
-        offline: false,
-        error: 'Google devolvió HTML (revisa que el acceso sea "Cualquier persona" y la URL termine en /exec)'
-      };
+      return { ok: false, offline: false, error: 'Google pidió permisos (revisa "Cualquier persona")' };
     }
 
     const data = JSON.parse(texto);
-    if (data.status === 'ok') {
-      return { ok: true };
-    }
-    return { ok: false, offline: false, error: data.message || 'Respuesta inesperada del script' };
+    if (data.status === 'ok') return { ok: true };
+    return { ok: false, offline: false, error: data.message || 'Error en el script' };
   } catch (err) {
-    return {
-      ok: false,
-      offline: false,
-      error: `Fallo de red/CORS (${err.message}). Revisa la URL en ⚙️`
-    };
+    return { ok: false, offline: false, error: `Fallo de red (${err.message})` };
   }
 }
 
@@ -142,7 +129,7 @@ function actualizarBadge() {
   const queue = JSON.parse(localStorage.getItem(STORAGE_QUEUE_KEY) || '[]');
   if (queue.length > 0) {
     offlineBadge.style.display = 'block';
-    offlineBadge.textContent = `${queue.length} gasto(s) pendiente(s) — Toca aquí para reintentar`;
+    offlineBadge.textContent = `${queue.length} gasto(s) en fila — Toca aquí para reintentar`;
     offlineBadge.style.cursor = 'pointer';
     offlineBadge.onclick = sincronizarPendientes;
   } else {
