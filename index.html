@@ -17,49 +17,49 @@
     }
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
     body {
-      margin: 0; padding: 16px; background: var(--bg); color: var(--text);
+      margin: 0; padding: 14px; background: var(--bg); color: var(--text);
       max-width: 480px; margin-inline: auto;
     }
-    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
-    h1 { font-size: 1.25rem; margin: 0; }
+    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    h1 { font-size: 1.2rem; margin: 0; }
     .icon-btn {
       background: var(--card); border: 1px solid var(--border); color: var(--text);
       padding: 8px 12px; border-radius: 10px; cursor: pointer; font-size: 1rem;
     }
     .amount-box {
       background: var(--card); border: 1px solid var(--border); border-radius: 14px;
-      padding: 16px; margin-bottom: 16px; display: flex; align-items: center; gap: 8px;
+      padding: 12px 16px; margin-bottom: 14px; display: flex; align-items: center; gap: 8px;
     }
-    .amount-box span { font-size: 2rem; color: var(--accent); font-weight: 700; }
+    .amount-box span { font-size: 1.8rem; color: var(--accent); font-weight: 700; }
     input[type="text"], input[type="url"] {
       width: 100%; background: transparent; border: none; color: var(--text);
-      font-size: 2.2rem; font-weight: 700; outline: none;
+      font-size: 2rem; font-weight: 700; outline: none;
     }
     .grid {
-      display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 18px;
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 16px;
     }
     .topic-btn {
       background: var(--card); border: 2px solid var(--border); color: var(--text);
-      padding: 16px 10px; border-radius: 12px; font-size: 0.95rem; font-weight: 600;
-      cursor: pointer; transition: 0.15s;
+      padding: 12px 8px; border-radius: 10px; font-size: 0.88rem; font-weight: 600;
+      cursor: pointer; transition: 0.15s; line-height: 1.2;
     }
     .topic-btn.active { border-color: var(--accent); background: rgba(16, 185, 129, 0.15); }
     .submit-btn {
-      width: 100%; padding: 16px; border: none; border-radius: 12px;
-      background: var(--accent); color: #064e3b; font-size: 1.1rem; font-weight: 800;
+      width: 100%; padding: 15px; border: none; border-radius: 12px;
+      background: var(--accent); color: #064e3b; font-size: 1.05rem; font-weight: 800;
       cursor: pointer;
     }
     .submit-btn:disabled { opacity: 0.5; }
-    .status { margin-top: 14px; text-align: center; font-size: 0.9rem; min-height: 24px; color: var(--muted); }
+    .status { margin-top: 12px; text-align: center; font-size: 0.9rem; min-height: 24px; color: var(--muted); }
     .config-panel {
       display: none; background: var(--card); border: 1px solid var(--border);
-      padding: 14px; border-radius: 12px; margin-bottom: 16px;
+      padding: 14px; border-radius: 12px; margin-bottom: 14px;
     }
     .config-panel.open { display: block; }
     .config-panel input { font-size: 0.85rem; border: 1px solid var(--border); padding: 8px; border-radius: 8px; margin-top: 6px; }
     .badge {
-      display: none; background: #f59e0b; color: #000; padding: 6px 10px;
-      border-radius: 8px; font-size: 0.8rem; font-weight: 700; margin-bottom: 12px; text-align: center;
+      display: none; background: #f59e0b; color: #000; padding: 8px 10px;
+      border-radius: 8px; font-size: 0.82rem; font-weight: 700; margin-bottom: 12px; text-align: center;
     }
   </style>
 </head>
@@ -84,12 +84,16 @@
     </div>
 
     <div class="grid" id="topicGrid">
-      <button type="button" class="topic-btn active" data-topic="Comida">Comida</button>
-      <button type="button" class="topic-btn" data-topic="Servicios básicos">Servicios básicos</button>
+      <button type="button" class="topic-btn active" data-topic="Vivienda">Vivienda</button>
       <button type="button" class="topic-btn" data-topic="Salud e higiene">Salud e higiene</button>
-      <button type="button" class="topic-btn" data-topic="Transporte">Transporte</button>
+      <button type="button" class="topic-btn" data-topic="Alimentación en casa">Alimentación en casa</button>
+      <button type="button" class="topic-btn" data-topic="Alimentación fuera de casa">Alimentación fuera de casa</button>
+      <button type="button" class="topic-btn" data-topic="Educación">Educación</button>
       <button type="button" class="topic-btn" data-topic="Vestimenta">Vestimenta</button>
-      <button type="button" class="topic-btn" data-topic="Gustos">Gustos</button>
+      <button type="button" class="topic-btn" data-topic="Transporte">Transporte</button>
+      <button type="button" class="topic-btn" data-topic="Hobbys">Hobbys</button>
+      <button type="button" class="topic-btn" data-topic="Regalos">Regalos</button>
+      <button type="button" class="topic-btn" data-topic="Varios">Varios</button>
     </div>
 
     <button type="submit" class="submit-btn" id="submitBtn">Guardar Gasto</button>
